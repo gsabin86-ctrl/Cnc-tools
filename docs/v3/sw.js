@@ -3,9 +3,13 @@
 const VERSION = '3.4.0-shell-10'
 const CACHE = `cnc-toolbase-${VERSION}`
 const BASE = new URL('./', self.location.href)
+// Each catalog route owns its navigation and manifest. Both use the same
+// scripts, styling and generated files, including in the offline cache.
+const ASSETS = new URL('../v3/', BASE)
 const PRECACHE = [
-  './', './index.html', './app.css', './app.js', './manifest.webmanifest', './toolbase-card.png',
-  './data/catalog-index.json', './data/catalog-details.json', './data/build-meta.json'
+  './', './index.html', './manifest.webmanifest',
+  '../v3/app.css', '../v3/app.js', '../v3/toolbase-card.png',
+  '../v3/data/catalog-index.json', '../v3/data/catalog-details.json', '../v3/data/build-meta.json'
 ].map(path => new URL(path, BASE).href)
 
 self.addEventListener('install', event => {
@@ -32,9 +36,9 @@ self.addEventListener('fetch', event => {
     }).catch(() => caches.match(new URL('./index.html', BASE))))
     return
   }
-  const refreshOnline = requestUrl.pathname.startsWith(BASE.pathname + 'data/') || [
-    new URL('./app.css', BASE).pathname,
-    new URL('./app.js', BASE).pathname,
+  const refreshOnline = requestUrl.pathname.startsWith(ASSETS.pathname + 'data/') || [
+    new URL('./app.css', ASSETS).pathname,
+    new URL('./app.js', ASSETS).pathname,
     new URL('./manifest.webmanifest', BASE).pathname,
   ].includes(requestUrl.pathname)
   if (refreshOnline) {

@@ -9,10 +9,11 @@
   <meta property="og:description" content="Search Swiss tooling, inspect geometry, and trace recommendations to manufacturer sources.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://cnctoolbase.com/v3/toolbase-card.png">
-  <link rel="canonical" href="https://cnctoolbase.com/v3/">
+  <link rel="canonical" href="https://cnctoolbase.com/database/">
   <title>CNC Toolbase · Auditable Swiss tooling</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d4938'/%3E%3Cpath d='M15 10H7V22H15M17 10H27M22 10V23' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
   <link rel="manifest" href="./manifest.webmanifest?v=3.4.0-shell-10">
-  <link rel="stylesheet" href="./app.css?v=3.4.0-shell-10">
+  <link rel="stylesheet" href="../v3/app.css?v=3.4.0-shell-10">
 </head>
 <body>
   <header class="topbar">
@@ -21,13 +22,13 @@
       <span><strong>CNC Toolbase</strong><small>Swiss tooling reference</small></span>
     </a>
     <nav class="top-actions" aria-label="Shop simulator and display options">
-      <a class="icon-button foundry-link" href="/foundry/" aria-label="Open Foundry machine shop simulator">
+      <a class="icon-button foundry-link" href="/" aria-label="Open Foundry machine shop simulator">
         <svg aria-hidden="true" viewBox="0 0 32 36" width="18" height="20" fill="currentColor"><path d="M1 9 16 0l15 9-15 9z"/><path opacity=".7" d="m1 11 14 8.5V36L1 27.5z"/><path d="m17 19.5 14-8.5v6.5L17 26zm0 9L31 20v7.5L17 36z"/></svg>
         Foundry<span> · Shop simulator</span>
       </a>
       <button class="icon-button" id="unit-button" type="button" aria-label="Change units">Source units</button>
       <button class="icon-button" id="theme-button" type="button" aria-label="Change color theme">Theme</button>
-      <a class="icon-button desktop-only" href="./data/toolbase.sqlite" download>SQLite</a>
+      <a class="icon-button desktop-only" href="../v3/data/toolbase.sqlite" download>SQLite</a>
     </nav>
   </header>
 
@@ -80,6 +81,6 @@
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <script src="./app.js?v=3.4.0-shell-10" defer></script>
+  <script src="../v3/app.js?v=3.4.0-shell-10&amp;data=v3" defer></script>
 </body>
 </html>

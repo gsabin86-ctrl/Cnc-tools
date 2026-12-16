@@ -1,25 +1,22 @@
 # CNC Toolbase
 
-CNC Toolbase is a source-aware reference for Swiss CNC inserts, holders, modules, shanks, adapters, specifications, work-material recommendations, compatibility evidence, and cutting data.
+[CNC Toolbase](https://cnctoolbase.com/) opens Foundry, the machine shop simulator. The [tool database](https://cnctoolbase.com/database/) provides a searchable reference for Swiss CNC inserts, holders, modules, shanks, adapters, specifications, compatibility and cutting data.
 
 ## Repository Layout
-
-The repository has four deliberate parts:
 
 | Path | Purpose |
 |---|---|
 | `toolbase/` | Owner-approved data seed, canonical schema, provenance records, build scripts, audits, and tests. |
-| `docs/` | GitHub Pages deployment only: redirect, domain file, and the current `/v3` application. |
+| `docs/` | GitHub Pages site with Foundry at the root, the custom domain and the catalog. |
 | `catalogs/` | Local manufacturer-document library. PDFs are intentionally not tracked by normal Git; schema maps are tracked. |
 | `legacy/` | Preserved v1/v2 databases, experiments, scripts, and historical planning documents. Nothing here is canonical. |
 
-Start here:
-
 - `toolbase/docs/ARCHITECTURE.md` - current source-of-truth and directory rules.
 - `toolbase/README.md` - build, source, and audit commands.
-- `docs/v3/index.html` - active catalog interface.
+- `docs/index.html` - published build from the [Foundry repository](https://github.com/gsabin86-ctrl/Foundry).
+- `docs/database/index.html` - public catalog interface.
 
-The site root redirects to `docs/v3/`. The previous hosted page and all earlier database workflows are preserved under `legacy/`.
+Existing bookmarks under `/foundry/` and `/v3/` still work. The catalog uses the same scripts, styling, generated data and offline cache at both `/database/` and `/v3/`. The worker for each route stays in its own directory so neither controls the simulator. When editing the catalog page or install manifest, keep the copies in `docs/database/` and `docs/v3/` identical. The data build writes only to `docs/v3/data/`.
 
 ## Data Flow
 
@@ -43,16 +40,21 @@ SQLite and published JSON files are generated outputs. Do not hand-edit them.
 
 ## Quick Start
 
-From the repository root:
+To preview the published site from the repository root, run the following command.
+
+```powershell
+python -m http.server 8000 --directory docs
+```
+
+Open [Foundry](http://127.0.0.1:8000/) or the [tool database](http://127.0.0.1:8000/database/).
+
+To rebuild and audit the catalog from a full checkout, use these commands.
 
 ```powershell
 python toolbase/scripts/build.py
 python toolbase/scripts/audit.py toolbase/build/toolbase.sqlite
 python -m unittest discover -s toolbase/tests -v
-python -m http.server 8000 --directory docs
 ```
-
-Open `http://127.0.0.1:8000/`.
 
 ## Data Rules
 
