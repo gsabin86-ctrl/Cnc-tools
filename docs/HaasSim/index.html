@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101921">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Try neka-nat’s independent Haas VF-2 milling simulator on CNC Toolbase. The simulator runs from the creator’s original site.">
+  <link rel="canonical" href="https://cnctoolbase.com/HaasSim/">
+  <title>Haas VF-2 simulator by neka-nat · CNC Toolbase</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: 0; height: 100vh; height: 100dvh;
+      display: grid; grid-template-rows: auto minmax(0, 1fr);
+      background: #101921; color: #e7f0f8; font: 14px/1.3 "Segoe UI", system-ui, sans-serif;
+    }
+    header {
+      display: flex; align-items: center; gap: 18px; padding: 8px 16px;
+      border-bottom: 1px solid #344656;
+    }
+    a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 36px; color: #77e6d7; text-decoration: none; font-weight: 600;
+    }
+    a:hover, a:focus-visible { color: white }
+    a:focus-visible { outline: 2px solid #77e6d7; outline-offset: 2px }
+    svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2;
+          stroke-linecap: round; stroke-linejoin: round }
+    .home { color: #d6e4ef; padding-right: 18px; border-right: 1px solid #344656 }
+    .home:hover { color: #77e6d7 }
+    h1 { margin: 0; font-size: 16px; font-weight: 650 }
+    .credit { gap: 4px; text-underline-offset: 3px }
+    .credit:hover { text-decoration: underline }
+    .credit span { font-weight: 400; color: #b0c2d1 }
+    .original { margin-left: auto; padding: 0 11px; border: 1px solid #346061;
+                background: #1b3039; border-radius: 8px; font-size: 13px }
+    .original:hover { background: #204248 }
+    iframe { display: block; border: 0; width: 100%; height: 100%; background: #15202b }
+    @media (max-width: 600px), (max-height: 500px) {
+      header { padding: 4px 8px; gap: 9px }
+      h1 { font-size: 14px }
+      .home { padding-right: 8px }
+      .original { padding: 0 7px }
+    }
+    @media (max-width: 490px) {
+      .home span, h1 span { display: none }
+      .home { width: 36px }
+      .credit { font-size: 13px }
+    }
+    @media (max-width: 360px) {
+      .original span { display: none }
+      .original { width: 36px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="home" href="/" aria-label="Back to Foundry" title="Back to Foundry">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <span>Foundry</span>
+    </a>
+    <h1>Haas VF-2<span> simulator</span></h1>
+    <a class="credit" href="https://github.com/neka-nat/haasvf2-web" target="_blank" rel="noopener noreferrer" title="View neka-nat’s VF-2 simulator on GitHub">
+      <span>by</span> neka-nat
+    </a>
+    <a class="original" href="https://haasvf2-web.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open original simulator in a new tab" title="Open original simulator in a new tab">
+      <span>Open original</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg>
+    </a>
+  </header>
+  <iframe id="vfFrame" title="Haas VF-2 simulator by neka-nat" src="https://haasvf2-web.vercel.app/"
+          sandbox="allow-scripts allow-same-origin allow-downloads" referrerpolicy="no-referrer" allowfullscreen></iframe>
+</body>
+</html>

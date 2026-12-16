@@ -15,6 +15,7 @@
 - `toolbase/README.md` - build, source, and audit commands.
 - `docs/index.html` - published build from the [Foundry repository](https://github.com/gsabin86-ctrl/Foundry).
 - `docs/database/index.html` - public catalog interface.
+- [HaasSim](https://cnctoolbase.com/HaasSim/) in `docs/HaasSim/index.html` embeds [neka-nat’s VF-2 simulator](https://haasvf2-web.vercel.app/). The simulator runs on the author’s site. Keep the [GitHub project credit](https://github.com/neka-nat/haasvf2-web) and the direct link visible.
 
 Existing bookmarks under `/foundry/` and `/v3/` still work. The catalog uses the same scripts, styling, generated data and offline cache at both `/database/` and `/v3/`. The worker for each route stays in its own directory so neither controls the simulator. When editing the catalog page or install manifest, keep the copies in `docs/database/` and `docs/v3/` identical. The data build writes only to `docs/v3/data/`.
 
